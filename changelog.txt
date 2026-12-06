@@ -1,10 +1,14 @@
-*** Version 1.14 ***
+*** Version 1.14 (5 December 2026, MC 1.6.4***
 
 + Added new Pride Lands biomes - Wooded Savannah, Grassland Savannah, Desert and Banana Forest
 + Added a large acacia tree type (can be grown with four saplings in a square)
++ Added redroseWarrior to the authors
 
 * Fixed a crash bug with Outlandish Darts on multiplayer
+* Fixed the logo not showing up in game
 * Removed some outdated ModLoader dependencies which were causing problems with newer Minecraft Forge versions
+* Changed the download link to be to our curseforge instead of the bitly
+* Changed how to buy the ticket to the Pride Lands back to be a diamond instead of gold
 
 *** Version 1.13 (24 September 2013, MC 1.6.4) ***
 
