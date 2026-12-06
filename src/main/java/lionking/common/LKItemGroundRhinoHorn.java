@@ -29,8 +29,10 @@ import net.minecraft.world.gen.feature.*;
 import net.minecraft.world.gen.layer.*;
 import net.minecraft.world.storage.*;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 
 public class LKItemGroundRhinoHorn extends LKItem
 {
@@ -52,7 +54,7 @@ public class LKItemGroundRhinoHorn extends LKItem
 			if (entityliving instanceof LKAngerable && entityliving instanceof EntityAnimal)
 			{
 				EntityAnimal animal = (LKEntityLionBase)entityliving;
-				ArrayList tasks = animal.tasks.taskEntries;
+				List tasks = animal.tasks.taskEntries;
 				LKEntityAIAngerableMate matingAI = null;
 				for (Iterator iterator = tasks.iterator(); iterator.hasNext();)
 				{
@@ -95,7 +97,7 @@ public class LKItemGroundRhinoHorn extends LKItem
 				EntityAnimal animal = (EntityAnimal)entityliving;
 				if (!animal.tasks.taskEntries.isEmpty())
 				{
-					ArrayList tasks = animal.tasks.taskEntries;
+					List tasks = animal.tasks.taskEntries;
 					EntityAIMate matingAI = null;
 					for (Iterator iterator = tasks.iterator(); iterator.hasNext();) 
 					{
@@ -111,7 +113,7 @@ public class LKItemGroundRhinoHorn extends LKItem
 					}
 					if (matingAI != null && matingAI.shouldExecute() && matingAI.continueExecuting())
 					{
-						EntityAnimal targetMate = matingAI.targetMate;
+						EntityAnimal targetMate = getTargetMate(matingAI);
 						if (targetMate != null)
 						{
 							if (itemRand.nextInt(3) == 0)
@@ -133,7 +135,7 @@ public class LKItemGroundRhinoHorn extends LKItem
 						}
 					}
 				}
-				else if (animal.breeding > 0)
+				else if (getBreedingTimer(animal) > 0)
 				{
 					if (itemRand.nextInt(3) == 0)
 					{
@@ -164,7 +166,36 @@ public class LKItemGroundRhinoHorn extends LKItem
 		}
 		return false;
     }
-	
+
+	private EntityAnimal getTargetMate(EntityAIMate matingAI)
+	{
+		try
+		{
+			Field entity_ai_mate = EntityAIMate.class.getDeclaredField("targetMate");
+			entity_ai_mate.setAccessible(true);
+			return (EntityAnimal)entity_ai_mate.get(matingAI);
+		}
+		catch (Exception exception)
+		{
+			exception.printStackTrace();
+			return null;
+		}
+	}
+
+	private int getBreedingTimer(EntityAnimal animal)
+	{
+		try
+		{
+			Field entity_animal = EntityAnimal.class.getDeclaredField("breeding");
+			entity_animal.setAccessible(true);
+			return entity_animal.getInt(animal);
+		}
+		catch (Exception exception)
+		{
+			exception.printStackTrace();
+			return 0;
+		}
+	}
     private void procreate(EntityAnimal theAnimal)
     {
 		World theWorld = theAnimal.worldObj;

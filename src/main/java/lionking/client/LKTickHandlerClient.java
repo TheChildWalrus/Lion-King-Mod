@@ -45,6 +45,7 @@ import cpw.mods.fml.client.FMLClientHandler;
 import lionking.client.*;
 import lionking.common.*;
 import java.io.*;
+import java.lang.reflect.Field;
 import java.net.*;
 import java.util.*;
 import net.minecraft.client.Minecraft;
@@ -172,20 +173,33 @@ public class LKTickHandlerClient implements ITickHandler
 			{
 				if (guiscreen instanceof GuiAchievements)
 				{
-					int page = ((GuiAchievements)guiscreen).currentPage;
+					int page = getAchievementPage((GuiAchievements)guiscreen);
+
 					if (AchievementPage.getTitle(page).equals("Lion King"))
 					{
 						minecraft.thePlayer.openGui(mod_LionKing.instance, LKCommonProxy.GUI_ID_ACHIEVEMENTS, minecraft.theWorld, page, 0, 0);
 					}
 				}
-				
+
 				if (guiscreen instanceof LKGuiAchievements)
 				{
 					int page = ((LKGuiAchievements)guiscreen).currentPage;
+
 					if (!(AchievementPage.getTitle(page).equals("Lion King")))
 					{
 						GuiAchievements gui = new GuiAchievements(minecraft.statFileWriter);
-						gui.currentPage = page;
+
+						try
+						{
+							Field gui_achievements = GuiAchievements.class.getDeclaredField("currentPage");
+							gui_achievements.setAccessible(true);
+							gui_achievements.setInt(gui, page);
+						}
+						catch (Exception exception)
+						{
+							exception.printStackTrace();
+						}
+
 						FMLClientHandler.instance().displayGuiScreen(minecraft.thePlayer, gui);
 					}
 				}
@@ -198,6 +212,21 @@ public class LKTickHandlerClient implements ITickHandler
 				lastGuiOpen = guiscreen;
 			}
         }
+	}
+
+	private int getAchievementPage(GuiAchievements gui)
+	{
+		try
+		{
+			Field gui_achievements = GuiAchievements.class.getDeclaredField("currentPage");
+			gui_achievements.setAccessible(true);
+			return gui_achievements.getInt(gui);
+		}
+		catch (Exception exception)
+		{
+			exception.printStackTrace();
+			return 0;
+		}
 	}
 
 	private void runRenderTick(float f, Minecraft minecraft)
