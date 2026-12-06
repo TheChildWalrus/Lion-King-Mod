@@ -171,7 +171,7 @@ public class LKItemInfo
 		addInfo(driedMaizeSlabSingle, "Half blocks made from Dried", "Maize blocks.");
 		addInfo(stairsDriedMaize, "Stairs made from Dried Maize", "blocks.");
 		
-		addInfo(ticket, 0, "Purchased from Ticket Lions in", "exchange for a gold ingot.", "", "Used to activate portals to", "the Pride Lands.");
+		addInfo(ticket, 0, "Purchased from Ticket Lions in", "exchange for a diamond.", "", "Used to activate portals to", "the Pride Lands.");
 		addInfo(ticket, 1, "Pull it and see what happens!");
 		addInfo(hyenaBone, "Dropped by Hyenas.", "", "Used in crafting recipes,", "grinding, and breeding lions.");
 		addInfo(lionRaw, "Dropped by Lions and Lionesses.", "", "Can be cooked to restore", "more hunger.");

@@ -108,7 +108,7 @@ public class LKEntityTicketLion extends EntityCreature implements IAnimals
 			else
 			{
 				ItemStack itemstack = entityplayer.inventory.getCurrentItem();
-				if (itemstack != null && itemstack.itemID == Item.ingotGold.itemID && talkTick == 40)
+				if (itemstack != null && itemstack.itemID == Item.diamond.itemID && talkTick == 40)
 				{
 					if (itemstack.stackSize == 1)
 					{
@@ -127,7 +127,7 @@ public class LKEntityTicketLion extends EntityCreature implements IAnimals
 				}
 				else if (!worldObj.isRemote)
 				{
-					LKIngame.sendMessageToAllPlayers("\u00a7e<Ticket Lion> \u00a7fBring me a gold ingot and I will exchange it for a Lion King Ticket.");
+					LKIngame.sendMessageToAllPlayers("\u00a7e<Ticket Lion> \u00a7fBring me a diamond and I will exchange it for a Lion King Ticket.");
 				}
 				talkTick = 0;
 				return true;
