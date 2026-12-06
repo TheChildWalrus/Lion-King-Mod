@@ -2,14 +2,14 @@
 {
   "modid" : "lionking",
   "name" : "The Lion King Mod",
-  "version" : "v1.13",
-  "url" : "http://bit.ly/lionkingmod",
+  "version" : "v1.14",
+  "url" : "https://www.curseforge.com/minecraft/mc-mods/the-lion-king-mod",
   "credits" : "Inspired by and based on the Walt Disney movie. Music by MinecraftUniverse",
   "authors": [
-    "Mevans"
+    "Mevans, RedRosewarrior1"
   ],
   "description": "The Lion King Mod adds another realm to explore: the Pride Lands, complete with new blocks and items, animals, ores, biomes and much more, based around the Lion King.\n\nMeet characters, trade for unique rewards, undertake quests and defeat enemies in an adventure like no other!",
-  "logoFile" : "/assets/lionking/logo.png",
+  "logoFile" : "logo.png",
   "updateUrl" : "",
   "parent" : "",
   "dependencies": [
