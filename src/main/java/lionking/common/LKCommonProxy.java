@@ -1,6 +1,7 @@
 package lionking.common;
 import net.minecraft.block.*;
 import net.minecraft.block.material.*;
+import net.minecraft.client.Minecraft;
 import net.minecraft.creativetab.*;
 import net.minecraft.enchantment.*;
 import net.minecraft.entity.*;

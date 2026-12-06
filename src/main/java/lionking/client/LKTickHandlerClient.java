@@ -199,7 +199,7 @@ public class LKTickHandlerClient implements ITickHandler
 			}
         }
 	}
-	
+
 	private void runRenderTick(float f, Minecraft minecraft)
 	{
 		if (minecraft.currentScreen == null)
